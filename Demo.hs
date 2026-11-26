@@ -16,7 +16,7 @@ relatorio :: String -> (Estado -> Evento -> (Estado, Saida)) -> [[Evento]] -> St
 relatorio titulo sut testes = juntarLinhas ([cabecalho] ++ linhasTestes ++ [resumo, cobertura, ""])
   where
     cabecalho    = "=== " ++ titulo ++ " ==="
-    linhasTestes = map (linhaDoTeste sut) (zip [1 ..] testes)   -- zip numera os testes: (1,t1), (2,t2)...
+    linhasTestes = map (linhaDoTeste sut) (zip [1 ..] testes)
     vereditos    = map (executar sut) testes
     passaram     = length (filter (== Passou) vereditos)
     falharam     = length testes - passaram
