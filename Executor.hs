@@ -7,6 +7,7 @@ data Veredito = Passou
   deriving (Show, Eq)
 
 executar :: (Estado -> Evento -> (Estado, Saida)) -> [Evento] -> Veredito
+executar sut eventos = comparar sut 1 estadoInicial eventos
 
 comparar :: (Estado -> Evento -> (Estado, Saida)) -> Int -> Estado -> [Evento] -> Veredito
 comparar _   _ _      []             = Passou   
